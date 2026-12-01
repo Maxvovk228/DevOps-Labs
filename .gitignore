@@ -8,3 +8,4 @@
 *secret*
 Vagrantfile.backup
 desktop.ini
+!Lab5-Docker-Compose/.env.example
