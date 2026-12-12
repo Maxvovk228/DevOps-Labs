@@ -1,0 +1,31 @@
+Vagrant.configure("2") do |config|
+
+  config.vm.box = "bento/ubuntu-24.04"
+
+  machines = {
+    "control" => ["192.168.56.20", 1024],
+    "lb01"    => ["192.168.56.21", 768],
+    "app01"   => ["192.168.56.22", 768],
+    "app02"   => ["192.168.56.23", 768]
+  }
+
+  machines.each do |name, settings|
+
+    config.vm.define name do |node|
+
+      node.vm.hostname = name
+
+      node.vm.network "private_network",
+        ip: settings[0]
+
+      node.vm.provider "virtualbox" do |vb|
+        vb.name = "Lab8-#{name}"
+        vb.memory = settings[1]
+        vb.cpus = 1
+      end
+
+    end
+
+  end
+
+end

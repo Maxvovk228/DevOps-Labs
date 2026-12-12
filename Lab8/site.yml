@@ -1,0 +1,6 @@
+---
+- name: Configure web servers
+  ansible.builtin.import_playbook: playbooks/webserver.yml
+
+- name: Configure load balancer
+  ansible.builtin.import_playbook: playbooks/loadbalancer.yml

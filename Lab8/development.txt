@@ -1,0 +1,14 @@
+[controller]
+control ansible_connection=local
+
+[loadbalancer]
+lb01 ansible_host=192.168.56.21
+
+[webserver]
+app01 ansible_host=192.168.56.22
+app02 ansible_host=192.168.56.23
+
+[all:vars]
+ansible_user=vagrant
+ansible_ssh_private_key_file=/home/vagrant/.ssh/lab8_ed25519
+ansible_python_interpreter=/usr/bin/python3

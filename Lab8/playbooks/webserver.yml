@@ -1,0 +1,48 @@
+---
+- name: Configure Apache web servers
+  hosts: webserver
+  become: true
+
+  vars:
+    server_numbers:
+      app01: 1
+      app02: 2
+
+  tasks:
+    - name: Install Apache2
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create custom index.html
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        mode: '0644'
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head>
+              <title>Welcome to Server {{ server_numbers[inventory_hostname] }}</title>
+          </head>
+          <body>
+              <h1>Hello from Server {{ server_numbers[inventory_hostname] }}!</h1>
+              <p>Hostname: {{ inventory_hostname }}</p>
+              <p>Lab 8 - Ansible</p>
+              <p>Maksym Vovk</p>
+          </body>
+          </html>
+      notify: Restart Apache2
+
+    - name: Start and enable Apache2
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Restart Apache2
+      ansible.builtin.service:
+        name: apache2
+        state: restarted

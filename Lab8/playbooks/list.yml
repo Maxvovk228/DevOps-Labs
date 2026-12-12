@@ -1,0 +1,8 @@
+---
+- name: List files on all machines
+  hosts: all
+
+  tasks:
+    - name: List files in folder
+      ansible.builtin.command: ls
+      changed_when: false

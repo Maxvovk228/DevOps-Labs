@@ -1,0 +1,10 @@
+.vagrant/
+.ssh/
+*.pem
+*.key
+*.retry
+*.pub
+lab8_ed25519
+lab8_ed25519.pub
+.env
+__pycache__/
